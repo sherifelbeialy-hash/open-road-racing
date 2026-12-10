@@ -60,6 +60,39 @@
   .chip{background:rgba(10,12,16,.55);border:1px solid var(--line);border-radius:999px;padding:6px 14px;
     font-variant-numeric:tabular-nums;font-weight:600;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   #hudSpeed b{font-size:20px;margin-right:4px}
+  #hud{flex-direction:column;gap:8px}
+  #hud .chips{display:flex;gap:8px}
+  .dash{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:10px 18px 9px;min-width:300px;border-radius:18px;
+    background:linear-gradient(180deg,rgba(14,17,23,.78),rgba(6,8,11,.82));border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 30px rgba(0,0,0,.35);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
+  .leds{display:flex;gap:4px;justify-content:center}
+  .leds i{width:16px;height:6px;border-radius:3px;background:rgba(255,255,255,.1)}
+  .leds i.g{background:#2bd96b;box-shadow:0 0 8px #2bd96b}.leds i.r{background:#ff3b30;box-shadow:0 0 8px #ff3b30}.leds i.b{background:#4f7dff;box-shadow:0 0 8px #4f7dff}
+  .leds.flash i{background:#4f7dff;box-shadow:0 0 10px #4f7dff}
+  .dash .main{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+  .dash .spd{font:800 40px/1 system-ui,sans-serif;letter-spacing:-.02em;min-width:92px}
+  .dash .spd small,.dash .rpm small{display:block;font:600 11px/1.3 system-ui,sans-serif;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .dash .gear{font:800 46px/1 system-ui,sans-serif;color:#5fd3ff;text-align:center;min-width:44px}
+  .dash .gear.lim{color:#ff3b30}
+  .dash .rpm{font:700 20px/1 system-ui,sans-serif;text-align:right;min-width:92px}
+  .dash .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+  .dash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2bd96b,#ffd23f 70%,#ff3b30 88%)}
+  #gameBar{position:fixed;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));z-index:7;display:flex;gap:8px;align-items:flex-start}
+  #gameBar>button,#gbVol{height:42px;min-width:42px;padding:0 13px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(10,12,16,.6);color:#fff;
+    font:700 13px system-ui,sans-serif;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer;display:flex;align-items:center;gap:6px}
+  #gameBar svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #volPop{position:absolute;top:50px;right:0;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(10,12,16,.88);border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+  #volPop input{width:150px;accent-color:var(--accent)}
+  #volPop b{min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+  body.touch #gameBar{right:calc(174px + env(safe-area-inset-right))}
+  body.touch #gbPause{display:none}
+  #ctrlOv .grid ul{margin-top:6px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .seg button{border:0;border-radius:0;padding:6px 14px;background:transparent}
+  .seg button.on{background:#fff;color:#111}
+  #tShUp,#tShDn{right:calc(18px + env(safe-area-inset-right));width:94px;height:50px;align-items:center;padding:0;font-size:12px}
+  #tShDn{bottom:calc(204px + env(safe-area-inset-bottom))} #tShUp{bottom:calc(262px + env(safe-area-inset-bottom))}
+  body:not(.manual) #tShUp,body:not(.manual) #tShDn{display:none}
   .warn{color:#ffb020}
   #toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.8);
     border:1px solid var(--line);border-radius:10px;padding:9px 16px;opacity:0;transition:opacity .25s;z-index:20;pointer-events:none}
@@ -94,14 +127,14 @@
     color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px system-ui,sans-serif}
   #tPause{right:calc(12px + env(safe-area-inset-right))} #tCam{right:calc(66px + env(safe-area-inset-right))} #tBack{right:calc(120px + env(safe-area-inset-right))}
   #tLookL{left:calc(12px + env(safe-area-inset-left))} #tLookR{left:calc(66px + env(safe-area-inset-left))}
-  body.touch #hud{bottom:auto;top:calc(12px + env(safe-area-inset-top))}
+  body.touch #hud{bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%) scale(.74);transform-origin:bottom center;flex-direction:column-reverse}
   #rotate{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:#0b0d10;color:var(--text);text-align:center;padding:24px;font-size:17px}
   @media (orientation:portrait){ body.touch.playing #rotate{display:flex} }
   @media (max-width:640px){ .panel{padding:20px 18px} h1{font-size:24px} }
   #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:30;background:var(--bg);
     color:var(--muted);letter-spacing:.08em;font-size:13px;text-transform:uppercase}
 </style>
-<link rel="modulepreload" href="./js/game-BOH5NYVY.js">
+<link rel="modulepreload" href="./js/game-4W4B2NDK.js">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -141,6 +174,8 @@
           <li><span>Glance left · right mirror</span><span><kbd>Z</kbd> <kbd>X</kbd></span></li>
           <li><span>Reset · HUD · Pause</span><span><kbd>R</kbd> <kbd>H</kbd> <kbd>Esc</kbd>/<kbd>P</kbd></span></li>
           <li><span>Drive / resume · Fullscreen</span><span><kbd>Enter</kbd> <kbd>F</kbd></span></li>
+          <li><span>Volume down · up · mute</span><span><kbd>−</kbd> <kbd>+</kbd> <kbd>0</kbd></span></li>
+          <li><span>Controls screen</span><span><kbd>Tab</kbd></span></li>
         </ul>
       </div>
     </div>
@@ -183,10 +218,38 @@
 </div>
 
 <div id="hud" class="hidden">
-  <div class="chip" id="hudSpeed"></div>
-  <div class="chip" id="hudGear"></div>
-  <div class="chip warn hidden" id="hudAids"></div>
-  <div class="chip hidden" id="hudRace"></div>
+  <div class="dash">
+    <div class="leds" id="hudLeds"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="main">
+      <div class="spd"><span id="hudSpeed">0</span><small id="hudUnit">km/h</small></div>
+      <div class="gear" id="hudGear">N</div>
+      <div class="rpm"><span id="hudRpmN">0</span><small id="hudTrans">Manual</small></div>
+    </div>
+    <div class="bar"><i id="hudRpm"></i></div>
+  </div>
+  <div class="chips"><div class="chip warn hidden" id="hudAids"></div><div class="chip hidden" id="hudRace"></div></div>
+</div>
+<div id="gameBar" class="hidden">
+  <div style="position:relative">
+    <button id="gbVol" title="Volume (−/+ keys, 0 to mute)" aria-label="Volume"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="gbVolWaves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="gbVolX" d="M16 9l6 6M22 9l-6 6" style="display:none"/></svg></button>
+    <div id="volPop" class="hidden"><button id="volMute" style="padding:4px 10px">Mute</button><input type="range" id="volRange" min="0" max="1" step="0.05" aria-label="Volume"><b id="volPct"></b></div>
+  </div>
+  <button id="gbCtrl" title="Controls (Tab)"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/></svg>Controls</button>
+  <button id="gbPause" title="Pause and settings (Esc)" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+</div>
+<div id="ctrlOv" class="overlay hidden">
+  <div class="panel">
+    <h2>Controls</h2>
+    <div class="settings" style="margin-bottom:6px">
+      <div class="set"><label>Volume</label><span style="display:flex;align-items:center;gap:10px"><input type="range" id="ctrlVol" min="0" max="1" step="0.05" aria-label="Volume"><b id="ctrlVolPct" style="min-width:38px;text-align:right"></b></span></div>
+      <div class="set"><label>Gears</label><span class="seg"><button id="ctrlManual">Manual</button><button id="ctrlAuto">Automatic</button></span></div>
+    </div>
+    <div id="ctrlLists"></div>
+    <div class="row">
+      <button class="primary" id="ctrlClose">Back to driving</button>
+      <button id="ctrlSettings">All settings</button>
+    </div>
+  </div>
 </div>
 <div id="toast"></div>
 <div id="touch" class="hidden">
@@ -195,6 +258,8 @@
   <div class="z pedal" id="tHand">HANDBRAKE</div>
   <div class="z pedal" id="tGas">GAS</div>
   <div class="z tbtn" id="tPause">II</div>
+  <div class="z pedal" id="tShUp">SHIFT +</div>
+  <div class="z pedal" id="tShDn">SHIFT −</div>
   <div class="z tbtn" id="tCam">CAM</div>
   <div class="z tbtn" id="tBack">BACK</div>
   <div class="z tbtn" id="tLookL">◀</div>
@@ -203,6 +268,6 @@
 <div id="rotate">Turn your phone sideways to drive.</div>
 <div id="countdown" class="hidden"></div>
 
-<script type="module" src="./js/game-BOH5NYVY.js"></script>
+<script type="module" src="./js/game-4W4B2NDK.js"></script>
 </body>
 </html>
