@@ -47,6 +47,10 @@
     background:rgba(255,255,255,.03);font-size:13px;margin-top:6px}
   .dot{width:8px;height:8px;border-radius:50%;background:#59606b;flex:none}
   .dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+  .touchonly{display:none}
+  @media (pointer:coarse){ .desk{display:none!important} .touchonly{display:block} }   /* on a phone the keyboard and controller tables move out of the way, so Drive is on the first screen */
+  .loadbar{height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin:-2px 2px 2px}
+  .loadbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
   .fine{color:var(--muted);font-size:12px;margin:14px 0 0}
   .settings{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
   @media (max-width:640px){.settings{grid-template-columns:1fr}}
@@ -136,7 +140,11 @@
   #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:30;background:var(--bg);
     color:var(--muted);letter-spacing:.08em;font-size:13px;text-transform:uppercase}
 </style>
-<link rel="modulepreload" href="./js/game-CGK5WLMK.js">
+<link rel="modulepreload" href="./js/game-J5FFVZ3B.js">
+<link rel="modulepreload" href="./js/c-6JZWOKMK.js">
+<link rel="modulepreload" href="./js/c-RXZCL2AG.js">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./assets/icons/icon-180.png">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -147,7 +155,8 @@
     <h1>Open Road</h1>
     <p class="sub" id="modeSub"></p>
     <div class="modes"><button id="modeRace">Street circuit race</button><button id="modeCountry">Countryside pickup</button></div>
-    <div class="grid">
+    <p class="fine touchonly">Drag the left side of the screen to steer. GAS and BRAKE are on the right. The Controls button in the game shows everything else.</p>
+    <div class="grid desk">
       <div>
         <h3>DualSense / gamepad</h3>
         <ul>
@@ -182,11 +191,12 @@
       </div>
     </div>
     <div class="status"><span class="dot" id="padDot"></span><span id="padStatus">No controller yet. Press any button on your controller.</span></div>
-    <div class="status"><span class="dot" id="hidDot"></span><span id="hidStatus">Adaptive triggers off.</span></div>
-    <div class="status"><span class="dot" id="assetDot"></span><span id="assetStatus">Preparing photo textures…</span></div>
+    <div class="status desk"><span class="dot" id="hidDot"></span><span id="hidStatus">Adaptive triggers off.</span></div>
+    <div class="status"><span class="dot" id="assetDot"></span><span id="assetStatus">Getting ready…</span></div>
+    <div class="loadbar hidden"><i id="assetBar"></i></div>
     <div class="row">
       <button class="primary" id="btnDrive">Drive</button>
-      <button id="btnHid">Enable adaptive triggers</button>
+      <button id="btnHid" class="desk">Enable adaptive triggers</button>
     </div>
     <div id="netBox" class="netbox">
       <h3>Online race · up to 8 players · free, no server</h3>
@@ -202,7 +212,7 @@
       <p class="fine">Tip: the host should use a computer or keep the game open in front. Everyone needs a fairly recent Chrome, Edge, Safari or Firefox.</p>
     </div>
     <p class="fine">Car model: “Car Concept” by Eric Chadwick, © 2024 Darmstadt Graphics Group, CC BY 4.0 (based on a CC0 model by Unity Fan). Textures, sky and jacaranda trees: Poly Haven, CC0. Hand models: WebXR Input Profiles (MIT). Engine sound: “racing car engine sound loops” from OpenGameArt (CC0), cut from a public-domain recording.</p>
-    <p class="fine">Adaptive triggers and the light bar need WebHID, which Chrome and Edge support over USB or Bluetooth. Rumble works on its own through the Gamepad API.</p>
+    <p class="fine desk">Adaptive triggers and the light bar need WebHID, which Chrome and Edge support over USB or Bluetooth. Rumble works on its own through the Gamepad API.</p>
   </div>
 </div>
 
@@ -270,6 +280,6 @@
 <div id="rotate">Turn your phone sideways to drive.</div>
 <div id="countdown" class="hidden"></div>
 
-<script type="module" src="./js/game-CGK5WLMK.js"></script>
+<script type="module" src="./js/game-J5FFVZ3B.js"></script>
 </body>
 </html>
